@@ -1431,17 +1431,6 @@
       will-change: width, height;
       transition: box-shadow 0.15s ease;
       transform: translate(-50%, -50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tc-pct {
-      color: #fffbf3;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
-      pointer-events: none;
     }
 
     .tc-slider-panel {
@@ -3225,9 +3214,9 @@
           </div>
         </div>
         <div class="tc-circle-tool" id="tc-tool-${key}">
-          <div class="tc-live-circle drive"    data-module="${n}" data-phase="${phase}" data-system="drive"    style="--size:${v.drive};" title="Drive"><span class="tc-pct">${tcLivePercents(v).drive}%</span></div>
-          <div class="tc-live-circle soothing" data-module="${n}" data-phase="${phase}" data-system="soothing" style="--size:${v.soothing};" title="Soothing"><span class="tc-pct">${tcLivePercents(v).soothing}%</span></div>
-          <div class="tc-live-circle threat"   data-module="${n}" data-phase="${phase}" data-system="threat"   style="--size:${v.threat};" title="Threat"><span class="tc-pct">${tcLivePercents(v).threat}%</span></div>
+          <div class="tc-live-circle drive"    data-module="${n}" data-phase="${phase}" data-system="drive"    style="--size:${v.drive};" title="Drive"></div>
+          <div class="tc-live-circle soothing" data-module="${n}" data-phase="${phase}" data-system="soothing" style="--size:${v.soothing};" title="Soothing"></div>
+          <div class="tc-live-circle threat"   data-module="${n}" data-phase="${phase}" data-system="threat"   style="--size:${v.threat};" title="Threat"></div>
         </div>
         <div class="tc-slider-panel">
           <div class="tc-slider-row">
@@ -3285,23 +3274,11 @@
       const circle = document.querySelector(`#tc-tool-${key} .tc-live-circle.${system}`);
       if (circle) circle.style.setProperty('--size', newVal);
       updateSubmitAvailability(n, phase);
-      updateCirclePercentLabels(n, phase);
       updateSliderUI(n, phase);
     }
 
     function handleSliderInput(slider, n, phase) {
       setSystemValue(n, phase, slider.dataset.system, Number(slider.value));
-    }
-
-    function updateCirclePercentLabels(n, phase) {
-      const key = tcKey(n, phase);
-      const tool = document.getElementById(`tc-tool-${key}`);
-      if (!tool) return;
-      const pct = tcLivePercents(getModuleValues(n, phase));
-      tool.querySelectorAll('.tc-live-circle').forEach(circle => {
-        const label = circle.querySelector('.tc-pct');
-        if (label) label.textContent = `${pct[circle.dataset.system]}%`;
-      });
     }
 
     function updateSliderUI(n, phase) {
