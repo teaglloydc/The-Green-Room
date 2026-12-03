@@ -1364,37 +1364,7 @@
       font-size: 1.15rem;
       font-weight: 700;
       line-height: 1.35;
-      margin-bottom: 14px;
     }
-
-    .reflection-textarea {
-      width: 100%;
-      box-sizing: border-box;
-      background: color-mix(in srgb, var(--surface) 65%, transparent);
-      border: 1px solid color-mix(in srgb, var(--surface) 85%, transparent);
-      border-radius: 14px;
-      padding: 14px 16px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.95rem;
-      line-height: 1.6;
-      resize: vertical;
-      min-height: 90px;
-    }
-    .reflection-textarea::placeholder { color: var(--muted); }
-    .reflection-textarea:focus { outline: none; border-color: color-mix(in srgb, var(--text) 40%, transparent); }
-
-    .reflection-privacy {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      margin-bottom: 14px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-    .reflection-privacy svg { flex-shrink: 0; margin-top: 2px; }
-    .reflection-privacy strong { color: var(--text); }
 
     @media (max-width: 640px) {
       .reflection-card,
@@ -2350,6 +2320,7 @@
     /* ── MODULE DATA ────────────────────────────── */
     const modules = [
       { title: 'Introduction', summary: ['Who is this program for?','How can this program help me?','How do I use this program?'],
+        noReflect: true,
         written: `
 <p><strong>Who is this program for?</strong></p>
 
@@ -2789,12 +2760,12 @@
       mainContent.innerHTML = modules.map((m, i) => {
         const num = i + 1;
         const isLast = num === TOTAL_MODULES;
+        const hasReflect = !m.noReflect;
 
-        // Each reflection prompt gets its own coloured card (private
-        // write-in space included) instead of one shared collapsible
-        // block — colours rotate through our own tonal palette rather
-        // than a fixed order, so a module with several prompts still
-        // reads as a visually varied stack.
+        // Each reflection prompt gets its own coloured card instead of
+        // one shared collapsible block — colours rotate through our own
+        // tonal palette rather than a fixed order, so a module with
+        // several prompts still reads as a visually varied stack.
         const REFLECTION_COLORS = ['refl-a', 'refl-b', 'refl-c', 'refl-d'];
         const prompts = m.reflectionPrompts && m.reflectionPrompts.length
           ? m.reflectionPrompts
@@ -2802,19 +2773,11 @@
         const exerciseBlock = `
           <div class="reflection-cards">
             ${m.reflectionIntro ? `<p class="reflection-intro">${m.reflectionIntro}</p>` : ''}
-            ${prompts.map((prompt, pi) => {
-              const fieldId = `reflection-${num}-${pi}`;
-              return `
-                <div class="reflection-card ${REFLECTION_COLORS[pi % REFLECTION_COLORS.length]}">
-                  <p class="reflection-prompt">${prompt}</p>
-                  <p class="reflection-privacy">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                    <strong>Anonymous. Only you can see this.</strong> Saved to this device only, never sent to us or anyone else.
-                  </p>
-                  <textarea class="reflection-textarea" id="${fieldId}" rows="4" placeholder="Write as much or as little as you like..."></textarea>
-                </div>
-              `;
-            }).join('')}
+            ${prompts.map((prompt, pi) => `
+              <div class="reflection-card ${REFLECTION_COLORS[pi % REFLECTION_COLORS.length]}">
+                <p class="reflection-prompt">${prompt}</p>
+              </div>
+            `).join('')}
           </div>
         `;
 
@@ -3063,7 +3026,7 @@
               <div class="subpage-nav-dots" aria-label="Jump to any part of this module">
                 <button type="button" class="subpage-dot active" data-page="1" onclick="showSubpage(${num},1)" aria-label="Page 1" aria-current="true"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Page 1</span></button>
                 <button type="button" class="subpage-dot" data-page="2" onclick="showSubpage(${num},2)" aria-label="Page 2" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Page 2</span></button>
-                <button type="button" class="subpage-dot" data-page="3" onclick="showSubpage(${num},3)" aria-label="Reflection activity" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Reflect</span></button>
+                ${hasReflect ? `<button type="button" class="subpage-dot" data-page="3" onclick="showSubpage(${num},3)" aria-label="Reflection activity" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Reflect</span></button>` : ''}
                 <button type="button" class="subpage-dot" data-page="4" onclick="showSubpage(${num},4)" aria-label="Check-in before practice" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Check-in</span></button>
                 <button type="button" class="subpage-dot" data-page="5" onclick="showSubpage(${num},5)" aria-label="Audio practice" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Practice</span></button>
                 <button type="button" class="subpage-dot" data-page="6" onclick="showSubpage(${num},6)" aria-label="Check-in after practice" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Check-in</span></button>
@@ -3095,10 +3058,11 @@
                 ${compassionTreeHTML}
                 <div class="subpage-nav-buttons">
                   <button class="btn-module-nav btn-prev" onclick="showSubpage(${num},1)">← Back</button>
-                  <button class="btn-module-nav btn-next" onclick="showSubpage(${num},3)">Continue →</button>
+                  <button class="btn-module-nav btn-next" onclick="showSubpage(${num},${hasReflect ? 3 : 4})">Continue →</button>
                 </div>
               </div>
 
+              ${hasReflect ? `
               <div class="subpage" id="subpage-${num}-3">
                 <p class="subpage-label">Reflect</p>
                 ${exerciseBlock}
@@ -3107,12 +3071,13 @@
                   <button class="btn-module-nav btn-next" onclick="showSubpage(${num},4)">Continue →</button>
                 </div>
               </div>
+              ` : ''}
 
               <div class="subpage" id="subpage-${num}-4">
                 <p class="subpage-label">Check-in</p>
                 <div class="tc-section" data-module="${num}" data-phase="before"></div>
                 <div class="subpage-nav-buttons">
-                  <button class="btn-module-nav btn-prev" onclick="showSubpage(${num},3)">← Back</button>
+                  <button class="btn-module-nav btn-prev" onclick="showSubpage(${num},${hasReflect ? 3 : 2})">← Back</button>
                   <button class="btn-module-nav btn-next" onclick="showSubpage(${num},5)">Continue →</button>
                 </div>
               </div>
@@ -3979,18 +3944,6 @@
       cards.forEach(card => observer.observe(card));
     }
 
-    // Reflection responses are never sent anywhere — each textarea just
-    // saves its own value to this browser's localStorage, keyed by its
-    // own id, and reloads it next visit. Nothing leaves the device.
-    function initReflectionTextareas() {
-      document.querySelectorAll('.reflection-textarea').forEach(ta => {
-        const key = 'reflectionResponse-' + ta.id;
-        const saved = localStorage.getItem(key);
-        if (saved) ta.value = saved;
-        ta.addEventListener('input', () => localStorage.setItem(key, ta.value));
-      });
-    }
-
     /* ── INIT ───────────────────────────────────── */
     window.addEventListener('load', () => {
       applyDark(localStorage.getItem('darkMode') === 'true');
@@ -3999,7 +3952,6 @@
 
       renderProgramModules();
       setupAudioChromeObserver();
-      initReflectionTextareas();
       renderThreeCircleTools();
       setupCircleDragging();
       setupScrollReveal();
