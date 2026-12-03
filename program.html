@@ -1431,6 +1431,17 @@
       will-change: width, height;
       transition: box-shadow 0.15s ease;
       transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tc-pct {
+      color: #fffbf3;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      pointer-events: none;
     }
 
     .tc-live-circle.dragging { cursor: grabbing; box-shadow: 0 12px 32px rgba(16,36,27,0.22); z-index: 10; }
@@ -3118,6 +3129,15 @@
       return circleValues[key];
     }
 
+    function tcLivePercents(v) {
+      const total = v.threat + v.drive + v.soothing || 1;
+      return {
+        threat: Math.round((v.threat / total) * 100),
+        drive: Math.round((v.drive / total) * 100),
+        soothing: Math.round((v.soothing / total) * 100)
+      };
+    }
+
     function hasChangedCircle(n, phase) {
       const v = getModuleValues(n, phase);
       return v.threat !== 33 || v.drive !== 33 || v.soothing !== 33 || circleChanged[tcKey(n, phase)] === true;
@@ -3149,9 +3169,9 @@
           </div>
         </div>
         <div class="tc-circle-tool" id="tc-tool-${key}">
-          <div class="tc-live-circle drive"    data-module="${n}" data-phase="${phase}" data-system="drive"    style="--size:${v.drive};" title="Drive"></div>
-          <div class="tc-live-circle soothing" data-module="${n}" data-phase="${phase}" data-system="soothing" style="--size:${v.soothing};" title="Soothing"></div>
-          <div class="tc-live-circle threat"   data-module="${n}" data-phase="${phase}" data-system="threat"   style="--size:${v.threat};" title="Threat"></div>
+          <div class="tc-live-circle drive"    data-module="${n}" data-phase="${phase}" data-system="drive"    style="--size:${v.drive};" title="Drive"><span class="tc-pct">${tcLivePercents(v).drive}%</span></div>
+          <div class="tc-live-circle soothing" data-module="${n}" data-phase="${phase}" data-system="soothing" style="--size:${v.soothing};" title="Soothing"><span class="tc-pct">${tcLivePercents(v).soothing}%</span></div>
+          <div class="tc-live-circle threat"   data-module="${n}" data-phase="${phase}" data-system="threat"   style="--size:${v.threat};" title="Threat"><span class="tc-pct">${tcLivePercents(v).threat}%</span></div>
         </div>
         <div class="tc-record-panel">
           <div class="tc-record-label">Save your check-in</div>
@@ -3184,6 +3204,18 @@
       if (newVal !== oldVal) circleChanged[tcKey(n, phase)] = true;
       el.style.setProperty('--size', newVal);
       updateSubmitAvailability(n, phase);
+      updateCirclePercentLabels(n, phase);
+    }
+
+    function updateCirclePercentLabels(n, phase) {
+      const key = tcKey(n, phase);
+      const tool = document.getElementById(`tc-tool-${key}`);
+      if (!tool) return;
+      const pct = tcLivePercents(getModuleValues(n, phase));
+      tool.querySelectorAll('.tc-live-circle').forEach(circle => {
+        const label = circle.querySelector('.tc-pct');
+        if (label) label.textContent = `${pct[circle.dataset.system]}%`;
+      });
     }
 
     let rafPending = false;
