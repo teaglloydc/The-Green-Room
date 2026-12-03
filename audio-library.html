@@ -319,10 +319,10 @@
 
     .shelf-tile {
       border-radius: 18px;
-      padding: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
       min-height: 192px;
       position: relative;
       overflow: hidden;
@@ -360,8 +360,46 @@
     .shelf-lock-icon { position: absolute; top: 18px; right: 18px; opacity: 0.6; }
     .shelf-lock-note { font-size: 0.82rem; font-style: italic; opacity: 0.9; margin-top: auto; }
 
-    /* Voice pills — pick which narrator Listen/Download act on */
-    .shelf-voices { display: flex; gap: 6px; }
+    /* Voice pills — pick which narrator Listen/Download act on. Kept
+       compact and inline (label + content-width chips) rather than a
+       second full-width pill row, so it reads as a lightweight,
+       secondary toggle next to the bolder, full-width duration row
+       below it instead of a doubled-up set of near-identical buttons. */
+    .shelf-voices-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .shelf-voices-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+    .shelf-voices { display: flex; gap: 5px; }
+    .shelf-voice-btn {
+      border: 1.5px solid var(--shelf-chip-border);
+      background: transparent;
+      color: inherit;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-weight: 600;
+      font-size: 0.68rem;
+      cursor: pointer;
+      font-family: inherit;
+      opacity: 0.8;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+    }
+    .shelf-voice-btn:hover { background: color-mix(in srgb, var(--shelf-chip-bg) 60%, var(--text) 10%); }
+    .shelf-voice-btn.active {
+      background: var(--shelf-chip-active-bg);
+      color: var(--shelf-chip-active-text);
+      border-color: var(--shelf-chip-active-bg);
+      opacity: 1;
+    }
 
     /* Duration pills — pick which length Listen/Download act on */
     .shelf-durations { display: flex; gap: 6px; }
@@ -718,7 +756,7 @@
     function renderVoiceBtns(m, t, ti) {
       const selected = shelfSelectedVoice[trackKey(m.num, ti)] || 'teagan';
       return LIB_VOICES.map(v => `
-        <button type="button" class="shelf-dur-btn ${v === selected ? 'active' : ''}" onclick="selectVoice(${m.num}, ${ti}, '${v}')">${LIB_VOICE_LABELS[v]}</button>
+        <button type="button" class="shelf-voice-btn ${v === selected ? 'active' : ''}" onclick="selectVoice(${m.num}, ${ti}, '${v}')">${LIB_VOICE_LABELS[v]}</button>
       `).join('');
     }
 
@@ -775,7 +813,10 @@
               <div class="shelf-tile ${colorClass}" id="shelf-tile-${m.num}-${ti}">
                 <div class="shelf-tile-num">Module ${m.num}</div>
                 <div class="shelf-tile-title">${t.label}</div>
-                <div class="shelf-voices">${renderVoiceBtns(m, t, ti)}</div>
+                <div class="shelf-voices-group">
+                  <span class="shelf-voices-label">Voice</span>
+                  <div class="shelf-voices">${renderVoiceBtns(m, t, ti)}</div>
+                </div>
                 <div class="shelf-durations">${renderDurationBtns(m, t, ti)}</div>
                 <div class="shelf-actions">${renderActions(m, t, ti)}</div>
               </div>
