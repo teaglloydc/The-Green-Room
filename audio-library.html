@@ -360,6 +360,9 @@
     .shelf-lock-icon { position: absolute; top: 18px; right: 18px; opacity: 0.6; }
     .shelf-lock-note { font-size: 0.82rem; font-style: italic; opacity: 0.9; margin-top: auto; }
 
+    /* Voice pills — pick which narrator Listen/Download act on */
+    .shelf-voices { display: flex; gap: 6px; }
+
     /* Duration pills — pick which length Listen/Download act on */
     .shelf-durations { display: flex; gap: 6px; }
     .shelf-dur-btn {
@@ -660,14 +663,17 @@
       applyDark(on);
     }
 
-    /* Mirrors the module list in program.html (title, audio label, and the
-       2/5/10 min durations each guided audio comes in) just enough to list
-       them here — update this alongside program.html's `modules` array if
-       a module's audio changes. Every "file" is still '' until real audio
-       is uploaded; the Download button below just goes inert until then. */
+    /* Mirrors the module list in program.html (title, audio label, the
+       2/5/10 min durations, and the Teagan/Grace voice choice each guided
+       audio comes in) just enough to list them here — update this
+       alongside program.html's `modules` array if a module's audio
+       changes. Every "files" entry is still '' until real audio is
+       uploaded; the Download button below just goes inert until then. */
     const LIB_DURATIONS = ['2 min', '5 min', '10 min'];
+    const LIB_VOICES = ['teagan', 'grace'];
+    const LIB_VOICE_LABELS = { teagan: 'Teagan', grace: 'Grace' };
     function libTrack(label) {
-      return { label, durations: LIB_DURATIONS.map(len => ({ len, file: '' })) };
+      return { label, durations: LIB_DURATIONS.map(len => ({ len, files: { teagan: '', grace: '' } })) };
     }
     const MODULE_AUDIO = [
       { num: 1, title: 'Introduction', tracks: [libTrack('Introduction')] },
@@ -694,10 +700,12 @@
       catch (e) { return []; }
     }
 
-    /* Which duration (2/5/10 min) is currently picked on each unlocked
-       tile, keyed by "moduleNum-trackIndex" — defaults to 5 min, same as
-       the module pages' own audio player. */
+    /* Which duration (2/5/10 min) and voice (Teagan/Grace) are currently
+       picked on each unlocked tile, keyed by "moduleNum-trackIndex" —
+       defaults to 5 min / Teagan, same as the module pages' own audio
+       player. */
     const shelfSelectedDuration = {};
+    const shelfSelectedVoice = {};
     function trackKey(num, ti) { return num + '-' + ti; }
 
     function renderDurationBtns(m, t, ti) {
@@ -707,13 +715,22 @@
       `).join('');
     }
 
+    function renderVoiceBtns(m, t, ti) {
+      const selected = shelfSelectedVoice[trackKey(m.num, ti)] || 'teagan';
+      return LIB_VOICES.map(v => `
+        <button type="button" class="shelf-dur-btn ${v === selected ? 'active' : ''}" onclick="selectVoice(${m.num}, ${ti}, '${v}')">${LIB_VOICE_LABELS[v]}</button>
+      `).join('');
+    }
+
     function renderActions(m, t, ti) {
-      const selected = shelfSelectedDuration[trackKey(m.num, ti)] || '5 min';
-      const dur = t.durations.find(d => d.len === selected) || t.durations[0];
+      const selectedLen = shelfSelectedDuration[trackKey(m.num, ti)] || '5 min';
+      const selectedVoice = shelfSelectedVoice[trackKey(m.num, ti)] || 'teagan';
+      const dur = t.durations.find(d => d.len === selectedLen) || t.durations[0];
+      const file = dur.files[selectedVoice];
       return `
         <a class="shelf-action-btn" href="program.html?module=${m.num}&page=5">${ICON_PLAY} Listen</a>
-        ${dur.file
-          ? `<a class="shelf-action-btn" href="${dur.file}" download>${ICON_DOWNLOAD} Download</a>`
+        ${file
+          ? `<a class="shelf-action-btn" href="${file}" download>${ICON_DOWNLOAD} Download</a>`
           : `<button class="shelf-action-btn" disabled title="Audio file coming soon">${ICON_DOWNLOAD} Download</button>`}
       `;
     }
@@ -725,6 +742,16 @@
       const m = MODULE_AUDIO.find(mm => mm.num === num);
       const t = m.tracks[ti];
       tile.querySelector('.shelf-durations').innerHTML = renderDurationBtns(m, t, ti);
+      tile.querySelector('.shelf-actions').innerHTML = renderActions(m, t, ti);
+    }
+
+    function selectVoice(num, ti, voice) {
+      shelfSelectedVoice[trackKey(num, ti)] = voice;
+      const tile = document.getElementById(`shelf-tile-${num}-${ti}`);
+      if (!tile) return;
+      const m = MODULE_AUDIO.find(mm => mm.num === num);
+      const t = m.tracks[ti];
+      tile.querySelector('.shelf-voices').innerHTML = renderVoiceBtns(m, t, ti);
       tile.querySelector('.shelf-actions').innerHTML = renderActions(m, t, ti);
     }
 
@@ -748,6 +775,7 @@
               <div class="shelf-tile ${colorClass}" id="shelf-tile-${m.num}-${ti}">
                 <div class="shelf-tile-num">Module ${m.num}</div>
                 <div class="shelf-tile-title">${t.label}</div>
+                <div class="shelf-voices">${renderVoiceBtns(m, t, ti)}</div>
                 <div class="shelf-durations">${renderDurationBtns(m, t, ti)}</div>
                 <div class="shelf-actions">${renderActions(m, t, ti)}</div>
               </div>

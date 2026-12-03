@@ -1071,6 +1071,40 @@
 
     .audio-length-btn.active { border-color: #fffbf3; background: rgba(255,251,243,0.92); color: var(--green-900); }
 
+    .audio-voice-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .audio-voice-label {
+      color: rgba(255,251,243,0.7);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .audio-voice-btn {
+      border: 1.5px solid rgba(255,251,243,0.45);
+      border-radius: 999px;
+      background: rgba(255,251,243,0.1);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 5px 14px;
+      color: rgba(255,251,243,0.85);
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .audio-voice-btn.active { border-color: #fffbf3; background: rgba(255,251,243,0.92); color: var(--green-900); }
+
     /* ── CIRCLE TABS — one tab per system, only the selected one shows ── */
     .circle-tab-buttons {
       display: flex;
@@ -2347,9 +2381,9 @@
         audioImage: "Introduction.jpg",
         natureVideo: 'Audioimagery7.mp4',
         audioOptions: [
-          { label: '2 min', title: 'Introduction — 2 min practice', file: '' },
-          { label: '5 min', title: 'Introduction — 5 min practice', file: '' },
-          { label: '10 min', title: 'Introduction — 10 min practice', file: '' }
+          { label: '2 min', title: 'Introduction — 2 min practice', files: { teagan: '', grace: '' } },
+          { label: '5 min', title: 'Introduction — 5 min practice', files: { teagan: '', grace: '' } },
+          { label: '10 min', title: 'Introduction — 10 min practice', files: { teagan: '', grace: '' } }
         ] },
 
       { title: 'Motherhood and the brain', summary: ['Changes in the brain during pregnancy and motherhood','The brain’s alarm and reward systems','The impact of preterm birth on the brain and emotions'],
@@ -2359,9 +2393,9 @@
     audioImage: "Mindfulness2.jpg",
     natureVideo: 'Indexvideo5.mp4',
     audioOptions: [
-      { label: '2 min', title: 'Motherhood and the brain — 2 min practice', file: '' },
-      { label: '5 min', title: 'Motherhood and the brain — 5 min practice', file: '' },
-      { label: '10 min', title: 'Motherhood and the brain — 10 min practice', file: '' }
+      { label: '2 min', title: 'Motherhood and the brain — 2 min practice', files: { teagan: '', grace: '' } },
+      { label: '5 min', title: 'Motherhood and the brain — 5 min practice', files: { teagan: '', grace: '' } },
+      { label: '10 min', title: 'Motherhood and the brain — 10 min practice', files: { teagan: '', grace: '' } }
     ],
     reflectionIntro: "There's no need to fix or explain anything. Just notice what comes to mind.",
     reflectionPrompts: [
@@ -2397,9 +2431,9 @@
    audioImage: "sooth2.png",
    natureVideo: 'Audioimagery8.mp4',
    audioOptions: [
-     { label: '2 min', title: 'Compassion and our tricky brains — 2 min practice', file: '' },
-     { label: '5 min', title: 'Compassion and our tricky brains — 5 min practice', file: '' },
-     { label: '10 min', title: 'Compassion and our tricky brains — 10 min practice', file: '' }
+     { label: '2 min', title: 'Compassion and our tricky brains — 2 min practice', files: { teagan: '', grace: '' } },
+     { label: '5 min', title: 'Compassion and our tricky brains — 5 min practice', files: { teagan: '', grace: '' } },
+     { label: '10 min', title: 'Compassion and our tricky brains — 10 min practice', files: { teagan: '', grace: '' } }
    ],
    reflectionPrompts: [
      'What are some examples of times when somebody showed compassion toward you?',
@@ -2501,9 +2535,9 @@
         audioImage: "SoothingRythm.jpg",
         natureVideo: 'Audioimagery5.mp4',
         audioOptions: [
-          { label: '2 min', title: 'Our three circles — 2 min practice', file: '' },
-          { label: '5 min', title: 'Our three circles — 5 min practice', file: '' },
-          { label: '10 min', title: 'Our three circles — 10 min practice', file: '' }
+          { label: '2 min', title: 'Our three circles — 2 min practice', files: { teagan: '', grace: '' } },
+          { label: '5 min', title: 'Our three circles — 5 min practice', files: { teagan: '', grace: '' } },
+          { label: '10 min', title: 'Our three circles — 10 min practice', files: { teagan: '', grace: '' } }
         ],
         reflectionPrompts: [
           'What circle did you spend the most time in this week as a mother of a premature baby? What did time in each circle look like for you?'
@@ -2527,9 +2561,9 @@
         audioImage: "TrickyBrains.jpg",
         natureVideo: 'Audioimagery6.mp4',
         audioOptions: [
-          { label: '2 min', title: 'Working with your inner critic — 2 min practice', file: '' },
-          { label: '5 min', title: 'Working with your inner critic — 5 min practice', file: '' },
-          { label: '10 min', title: 'Working with your inner critic — 10 min practice', file: '' }
+          { label: '2 min', title: 'Working with your inner critic — 2 min practice', files: { teagan: '', grace: '' } },
+          { label: '5 min', title: 'Working with your inner critic — 5 min practice', files: { teagan: '', grace: '' } },
+          { label: '10 min', title: 'Working with your inner critic — 10 min practice', files: { teagan: '', grace: '' } }
         ],
         reflectionPrompts: [
           'Focus on a difficult aspect of your baby and parenting.<br>How do you feel inside?',
@@ -2551,9 +2585,9 @@
         audioImage: "CompassionateSelf.jpg",
         natureVideo: 'Audioimagery10.mp4',
         audioOptions: [
-          { label: '2 min', title: 'Building your compassionate self — 2 min practice', file: '' },
-          { label: '5 min', title: 'Building your compassionate self — 5 min practice', file: '' },
-          { label: '10 min', title: 'Building your compassionate self — 10 min practice', file: '' }
+          { label: '2 min', title: 'Building your compassionate self — 2 min practice', files: { teagan: '', grace: '' } },
+          { label: '5 min', title: 'Building your compassionate self — 5 min practice', files: { teagan: '', grace: '' } },
+          { label: '10 min', title: 'Building your compassionate self — 10 min practice', files: { teagan: '', grace: '' } }
         ],
         reflectionPrompts: [
           'What does your compassionate self look like?',
@@ -2574,27 +2608,27 @@
             image: 'Anger.jpg',
             natureVideo: 'Audioimagery9.mp4',
             options: [
-              { label: '2 min', title: 'Working with anger — 2 min practice', file: '' },
-              { label: '5 min', title: 'Working with anger — 5 min practice', file: '' },
-              { label: '10 min', title: 'Working with anger — 10 min practice', file: '' }
+              { label: '2 min', title: 'Working with anger — 2 min practice', files: { teagan: '', grace: '' } },
+              { label: '5 min', title: 'Working with anger — 5 min practice', files: { teagan: '', grace: '' } },
+              { label: '10 min', title: 'Working with anger — 10 min practice', files: { teagan: '', grace: '' } }
             ]
           },
           sadness: {
             image: 'Sadness.png',
             natureVideo: 'Audioimagery4.mp4',
             options: [
-              { label: '2 min', title: 'Working with sadness — 2 min practice', file: '' },
-              { label: '5 min', title: 'Working with sadness — 5 min practice', file: '' },
-              { label: '10 min', title: 'Working with sadness — 10 min practice', file: '' }
+              { label: '2 min', title: 'Working with sadness — 2 min practice', files: { teagan: '', grace: '' } },
+              { label: '5 min', title: 'Working with sadness — 5 min practice', files: { teagan: '', grace: '' } },
+              { label: '10 min', title: 'Working with sadness — 10 min practice', files: { teagan: '', grace: '' } }
             ]
           },
           anxiety: {
             image: 'Anxiety.png',
             natureVideo: 'Audioimagery1.mp4',
             options: [
-              { label: '2 min', title: 'Working with anxiety — 2 min practice', file: '' },
-              { label: '5 min', title: 'Working with anxiety — 5 min practice', file: '' },
-              { label: '10 min', title: 'Working with anxiety — 10 min practice', file: '' }
+              { label: '2 min', title: 'Working with anxiety — 2 min practice', files: { teagan: '', grace: '' } },
+              { label: '5 min', title: 'Working with anxiety — 5 min practice', files: { teagan: '', grace: '' } },
+              { label: '10 min', title: 'Working with anxiety — 10 min practice', files: { teagan: '', grace: '' } }
             ]
           }
         },
@@ -2610,9 +2644,9 @@
         audioImage: '',
         natureVideo: 'Audioimagery7.mp4',
         audioOptions: [
-          { label: '2 min', title: 'Next steps — 2 min practice', file: '' },
-          { label: '5 min', title: 'Next steps — 5 min practice', file: '' },
-          { label: '10 min', title: 'Next steps — 10 min practice', file: '' }
+          { label: '2 min', title: 'Next steps — 2 min practice', files: { teagan: '', grace: '' } },
+          { label: '5 min', title: 'Next steps — 5 min practice', files: { teagan: '', grace: '' } },
+          { label: '10 min', title: 'Next steps — 10 min practice', files: { teagan: '', grace: '' } }
         ],
         reflectionPrompts: ['Exercise content will be added here.'] }
     ];
@@ -2822,7 +2856,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
             <span>Grab your headphones for the best experience</span>
           </div>
-          <div class="audio-player-card" data-video="${video || DEFAULT_NATURE_VIDEO}" data-minutes="${parseInt(opts[0].label) || 2}">
+          <div class="audio-player-card" data-video="${video || DEFAULT_NATURE_VIDEO}" data-minutes="${parseInt(opts[0].label) || 2}" data-voice="teagan">
             <div class="audio-player-art-wrap">
               ${SAVE_DATA
                 ? `<div class="audio-player-art audio-player-art-static" aria-hidden="true"></div>`
@@ -2857,6 +2891,11 @@
                     `).join('')}
                   </div>
                 ` : ''}
+                <div class="audio-voice-tabs">
+                  <span class="audio-voice-label">Voice</span>
+                  <button type="button" class="audio-voice-btn active" data-voice="teagan" onclick="setAudioVoice(event)" aria-pressed="true">Teagan</button>
+                  <button type="button" class="audio-voice-btn" data-voice="grace" onclick="setAudioVoice(event)" aria-pressed="false">Grace</button>
+                </div>
               </div>
             </div>
             <div class="audio-player-track"><div class="audio-player-track-fill"></div></div>
@@ -3624,6 +3663,15 @@
       if (fill) fill.style.width = '0%';
       const minutes = parseInt(event.target.textContent);
       if (minutes) card.dataset.minutes = minutes;
+    }
+
+    function setAudioVoice(event) {
+      const card = event.target.closest('.audio-player-card');
+      if (!card) return;
+      card.querySelectorAll('.audio-voice-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+      event.target.classList.add('active');
+      event.target.setAttribute('aria-pressed', 'true');
+      card.dataset.voice = event.target.dataset.voice;
     }
 
     /* ── GUIDED AUDIO SESSION — full-screen player over the module's
