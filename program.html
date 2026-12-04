@@ -787,6 +787,25 @@
     }
     .video-ctrl-fullscreen:hover { background: rgba(255,251,243,0.18); }
 
+    /* Surfaces the real browser error on screen when a tap-to-play fails,
+       instead of silently swallowing it — so a visitor can read and report
+       back exactly what went wrong (NotAllowedError, NotSupportedError, a
+       MediaError code, etc.) rather than just "it doesn't play". */
+    .video-error-msg {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 74px;
+      z-index: 3;
+      background: rgba(150,30,30,0.92);
+      color: #fff;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
     video::cue {
       background: rgba(8,15,11,0.75);
       color: #fffbf3;
@@ -3558,22 +3577,66 @@
       const video = btn.closest('.video-placeholder').querySelector('video');
       if (!video) return;
       if (video.paused) {
+        clearVideoError(video);
         // Some mobile browsers throw synchronously from play()/load() instead
         // of rejecting a promise — a try/catch here is the only way to make
         // sure tapping play doesn't silently do nothing when that happens.
+        // The icon only flips to "pause" once play() actually succeeds, so a
+        // failed attempt leaves the button showing "play" instead of lying
+        // about what's happening on screen.
         try {
           if (video.readyState === 0) video.load(); // preload="none" needs an explicit load on first play for some mobile browsers
           const playResult = video.play();
-          if (playResult && typeof playResult.then === 'function') playResult.catch(() => {});
-        } catch (err) {}
-        btn.innerHTML = ICONS.pause;
-        btn.setAttribute('aria-label', 'Pause video');
+          if (playResult && typeof playResult.then === 'function') {
+            playResult.then(() => {
+              btn.innerHTML = ICONS.pause;
+              btn.setAttribute('aria-label', 'Pause video');
+            }).catch(err => showVideoError(video, err));
+          } else {
+            // Legacy browsers: play() doesn't return a promise, so assume it worked.
+            btn.innerHTML = ICONS.pause;
+            btn.setAttribute('aria-label', 'Pause video');
+          }
+        } catch (err) {
+          showVideoError(video, err);
+        }
       } else {
         video.pause();
         btn.innerHTML = ICONS.play;
         btn.setAttribute('aria-label', 'Play video');
       }
     }
+
+    function showVideoError(video, err) {
+      const overlay = video.closest('.video-placeholder');
+      if (!overlay) return;
+      let msg = overlay.querySelector('.video-error-msg');
+      if (!msg) {
+        msg = document.createElement('div');
+        msg.className = 'video-error-msg';
+        overlay.appendChild(msg);
+      }
+      const name = (err && err.name) || (video.error && 'MediaError') || 'Error';
+      const code = video.error ? ' code ' + video.error.code : '';
+      const detail = (err && err.message) || '';
+      msg.textContent = `Couldn't play video — ${name}${code}${detail ? ': ' + detail : ''}`;
+    }
+
+    function clearVideoError(video) {
+      const overlay = video.closest('.video-placeholder');
+      const msg = overlay && overlay.querySelector('.video-error-msg');
+      if (msg) msg.remove();
+    }
+
+    // The native media "error" event (network/decode failures) doesn't go
+    // through play()'s own promise and doesn't bubble, so it's caught here
+    // in the capture phase instead, same pattern as the fullscreen events below.
+    document.addEventListener('error', (e) => {
+      const video = e.target;
+      if (video && video.tagName === 'VIDEO' && video.closest && video.closest('.video-placeholder')) {
+        showVideoError(video, null);
+      }
+    }, true);
 
     function isModuleVideoFullscreen(video) {
       return !!(video.webkitDisplayingFullscreen || document.fullscreenElement === video || document.webkitFullscreenElement === video);
