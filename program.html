@@ -2817,7 +2817,9 @@
         const renderModuleVideo = (video) => `
           <div class="video-placeholder">
             <video src="${video ? video.src : 'green-room-intro-sunlight.mp4'}" poster="${video ? video.poster : 'green-room-intro-sunlight-poster.jpg'}" ${video ? '' : 'muted loop'} playsinline preload="none">
-              ${video && video.captions ? `<track kind="subtitles" src="${video.captions}" srclang="en" label="English">` : ''}
+              ${/* TEMP DIAGNOSTIC: track disabled to test whether it's causing
+                   the iPhone MediaError 4 — restore the real condition once
+                   confirmed either way. */ false && video && video.captions ? `<track kind="subtitles" src="${video.captions}" srclang="en" label="English">` : ''}
             </video>
             <div class="video-controls-overlay">
               <button type="button" class="video-ctrl-btn video-ctrl-skip" onclick="skipModuleVideo(this,-10)" aria-label="Rewind 10 seconds">
