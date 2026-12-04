@@ -735,7 +735,7 @@
           { teagan: '2MinIdealCompassionateOther.m4a', grace: '' },
           { teagan: '5MinIdealCompassionateOther.m4a', grace: '' },
           { teagan: '10MinCompassionateOther.m4a', grace: '' })] },
-      { num: 6, title: 'Building your compassionate self', tracks: [libTrack('Compassionate Self',
+      { num: 6, title: 'Building your compassionate self', tracks: [libTrack('Building your Compassionate Self',
           { teagan: '2MinCompassionateSelf.m4a', grace: '' },
           { teagan: '5MinCompassionateSelf.m4a', grace: '' },
           { teagan: '10MinCompassionateSelf.m4a', grace: '' })] },
@@ -762,7 +762,10 @@
     const ICON_PLAY = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
     const ICON_LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>';
     const ICON_DOWNLOAD = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"></path></svg>';
-    const SHELF_COLORS = ['a', 'b', 'c', 'd'];
+    // A longer, hand-arranged sequence (not a plain 4-cycle) so the tile
+    // colors read as scattered rather than lining up in visible stripes
+    // once they sit in a multi-column grid.
+    const SHELF_COLORS = ['a', 'c', 'b', 'd', 'c', 'a', 'd', 'b', 'd', 'c', 'a', 'b', 'c', 'd', 'b', 'a'];
 
     function getCompletedModules() {
       try { return JSON.parse(localStorage.getItem('completedModulesV2') || '[]'); }
