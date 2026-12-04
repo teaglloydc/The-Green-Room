@@ -2287,6 +2287,7 @@
 
   <div class="audio-session-overlay" id="audioSessionOverlay" role="dialog" aria-modal="true" aria-label="Guided audio session">
     <video class="audio-session-video" id="audioSessionVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <audio id="audioSessionAudio" preload="none"></audio>
     <div class="audio-session-scrim"></div>
 
     <button type="button" class="audio-session-close" onclick="closeAudioSession()" aria-label="Close session">
@@ -2355,9 +2356,9 @@
         audioImage: "Introduction.jpg",
         natureVideo: 'Audioimagery7.mp4',
         audioOptions: [
-          { label: '2 min', title: 'Introduction — 2 min practice', files: { teagan: '', grace: '' } },
-          { label: '5 min', title: 'Introduction — 5 min practice', files: { teagan: '', grace: '' } },
-          { label: '10 min', title: 'Introduction — 10 min practice', files: { teagan: '', grace: '' } }
+          { label: '2 min', title: 'Soothing Rythm Breathing — 2 min practice', files: { teagan: '2MinSRB.m4a', grace: '' } },
+          { label: '5 min', title: 'Soothing Rythm Breathing — 5 min practice', files: { teagan: '5MinSRB.m4a', grace: '' } },
+          { label: '10 min', title: 'Soothing Rythm Breathing — 10 min practice', files: { teagan: '10MinSRB.m4a', grace: '' } }
         ] },
 
       { title: 'Motherhood and the brain', summary: ['Changes in the brain during pregnancy and motherhood','The brain’s alarm and reward systems','The impact of preterm birth on the brain and emotions'],
@@ -2847,7 +2848,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
             <span>Grab your headphones for the best experience</span>
           </div>
-          <div class="audio-player-card" data-video="${video || DEFAULT_NATURE_VIDEO}" data-minutes="${parseInt(opts[0].label) || 2}" data-voice="teagan">
+          <div class="audio-player-card" data-video="${video || DEFAULT_NATURE_VIDEO}" data-minutes="${parseInt(opts[0].label) || 2}" data-voice="teagan" data-teagan="${opts[0].files.teagan}" data-grace="${opts[0].files.grace}" data-audio-src="${opts[0].files.teagan}">
             <div class="audio-player-art-wrap">
               ${SAVE_DATA
                 ? `<div class="audio-player-art audio-player-art-static" aria-hidden="true"></div>`
@@ -2878,7 +2879,7 @@
                 ${opts.length > 1 ? `
                   <div class="audio-length-tabs">
                     ${opts.map((opt, oi) => `
-                      <button type="button" class="audio-length-btn ${oi === 0 ? 'active' : ''}" data-title="${opt.title}" onclick="setAudioLength(event)" aria-pressed="${oi === 0 ? 'true' : 'false'}">${opt.label}</button>
+                      <button type="button" class="audio-length-btn ${oi === 0 ? 'active' : ''}" data-title="${opt.title}" data-teagan="${opt.files.teagan}" data-grace="${opt.files.grace}" onclick="setAudioLength(event)" aria-pressed="${oi === 0 ? 'true' : 'false'}">${opt.label}</button>
                     `).join('')}
                   </div>
                 ` : ''}
@@ -3656,6 +3657,7 @@
       if (fill) fill.style.width = '0%';
       const minutes = parseInt(event.target.textContent);
       if (minutes) card.dataset.minutes = minutes;
+      card.dataset.audioSrc = event.target.dataset[card.dataset.voice || 'teagan'] || '';
     }
 
     function setAudioVoice(event) {
@@ -3665,6 +3667,8 @@
       event.target.classList.add('active');
       event.target.setAttribute('aria-pressed', 'true');
       card.dataset.voice = event.target.dataset.voice;
+      const activeLenBtn = card.querySelector('.audio-length-btn.active');
+      card.dataset.audioSrc = (activeLenBtn ? activeLenBtn.dataset[card.dataset.voice] : card.dataset[card.dataset.voice]) || '';
     }
 
     /* ── GUIDED AUDIO SESSION — full-screen player over the module's
@@ -3676,6 +3680,7 @@
     let audioSessionElapsedSeconds = 0;
     let audioSessionTotalSeconds = 0;
     let audioSessionPaused = false;
+    let audioSessionHasRealAudio = false;
 
     function openAudioSessionFromCard(btn) {
       const card = btn.closest('.audio-player-card');
@@ -3683,7 +3688,8 @@
       const title = card.querySelector('.audio-player-title').textContent;
       const video = card.dataset.video;
       const minutes = Number(card.dataset.minutes) || 2;
-      openAudioSession(title, video, minutes);
+      const audioSrc = card.dataset.audioSrc || '';
+      openAudioSession(title, video, minutes, audioSrc);
     }
 
     function formatSessionTime(totalSeconds) {
@@ -3692,9 +3698,10 @@
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    function openAudioSession(title, video, minutes) {
+    function openAudioSession(title, video, minutes, audioSrc) {
       const overlay = document.getElementById('audioSessionOverlay');
       const videoEl = document.getElementById('audioSessionVideo');
+      const audioEl = document.getElementById('audioSessionAudio');
       document.getElementById('audioSessionTitle').textContent = title;
 
       const saveData = navigator.connection && navigator.connection.saveData;
@@ -3707,6 +3714,7 @@
       }
       setChromeColors(video);
 
+      audioSessionHasRealAudio = !!audioSrc;
       audioSessionTotalSeconds = minutes * 60;
       audioSessionElapsedSeconds = 0;
       audioSessionPaused = false;
@@ -3715,16 +3723,31 @@
       clearBreathLabel();
       setAudioSessionPlayIcon(true);
       updateSessionTimerDisplay();
+
+      if (audioSessionHasRealAudio) {
+        audioEl.src = audioSrc;
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.removeAttribute('src');
+        audioEl.load();
+      }
+
       startAudioSessionTimers();
     }
 
     function startAudioSessionTimers() {
       stopAudioSessionTimers();
-      audioSessionInterval = setInterval(() => {
-        audioSessionElapsedSeconds++;
-        updateSessionTimerDisplay();
-        if (audioSessionElapsedSeconds >= audioSessionTotalSeconds) completeAudioSession();
-      }, 1000);
+      // With a real recording, elapsed time and completion are driven by
+      // the audio element's own timeupdate/ended events instead, so the
+      // displayed timer never drifts from what's actually playing.
+      if (!audioSessionHasRealAudio) {
+        audioSessionInterval = setInterval(() => {
+          audioSessionElapsedSeconds++;
+          updateSessionTimerDisplay();
+          if (audioSessionElapsedSeconds >= audioSessionTotalSeconds) completeAudioSession();
+        }, 1000);
+      }
       // Deferred a frame so the overlay/circle paint their resting state
       // first — otherwise the very first shrink happens with no visible
       // transition since it lands in the same paint as becoming visible.
@@ -3771,14 +3794,17 @@
     function toggleAudioSessionPlay() {
       const overlay = document.getElementById('audioSessionOverlay');
       const videoEl = document.getElementById('audioSessionVideo');
+      const audioEl = document.getElementById('audioSessionAudio');
       audioSessionPaused = !audioSessionPaused;
       overlay.classList.toggle('paused', audioSessionPaused);
       setAudioSessionPlayIcon(!audioSessionPaused);
       if (audioSessionPaused) {
         videoEl.pause();
+        if (audioSessionHasRealAudio) audioEl.pause();
         stopAudioSessionTimers();
       } else {
         videoEl.play().catch(() => {});
+        if (audioSessionHasRealAudio) audioEl.play().catch(() => {});
         startAudioSessionTimers();
       }
     }
@@ -3794,6 +3820,11 @@
       setAudioSessionPlayIcon(true);
       const videoEl = document.getElementById('audioSessionVideo');
       videoEl.play().catch(() => {});
+      if (audioSessionHasRealAudio) {
+        const audioEl = document.getElementById('audioSessionAudio');
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
+      }
       startAudioSessionTimers();
     }
 
@@ -3809,13 +3840,28 @@
     function closeAudioSession() {
       const overlay = document.getElementById('audioSessionOverlay');
       const videoEl = document.getElementById('audioSessionVideo');
+      const audioEl = document.getElementById('audioSessionAudio');
       overlay.classList.remove('visible');
       stopAudioSessionTimers();
       videoEl.pause();
       videoEl.removeAttribute('src');
       videoEl.load();
+      audioEl.pause();
+      audioEl.removeAttribute('src');
+      audioEl.load();
       setChromeColors('WhatisTGR.mp4');
     }
+
+    document.getElementById('audioSessionAudio').addEventListener('timeupdate', function() {
+      if (!audioSessionHasRealAudio || audioSessionPaused) return;
+      audioSessionElapsedSeconds = Math.floor(this.currentTime);
+      if (this.duration) audioSessionTotalSeconds = Math.floor(this.duration);
+      updateSessionTimerDisplay();
+    });
+    document.getElementById('audioSessionAudio').addEventListener('ended', function() {
+      if (!audioSessionHasRealAudio) return;
+      completeAudioSession();
+    });
 
     function showCircleTab(event, num, system) {
       const scope = document.getElementById('module-' + num);
