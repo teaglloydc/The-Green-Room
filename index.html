@@ -441,6 +441,14 @@
     .section { padding: clamp(76px, 10vw, 150px) clamp(20px, 5vw, 64px); }
     .section-tight-top { padding-top: clamp(20px, 3vw, 40px); }
     .section-tight-bottom { padding-bottom: clamp(20px, 3vw, 40px); }
+
+    .section-seam {
+      height: 1px;
+      max-width: 1180px;
+      margin: 0 auto;
+      background: linear-gradient(to right, transparent, var(--green-600) 50%, transparent);
+      opacity: 0.45;
+    }
     .section-inner { width: min(1180px, 100%); margin: 0 auto; }
     .section:has(.modules-grid) { padding-bottom: clamp(32px, 4vw, 56px); }
     .section:has(.closing-grid) { padding-top: clamp(32px, 4vw, 56px); }
@@ -914,6 +922,8 @@
       <img class="image-panel" src="Indexpage.png" alt="A woman working on a laptop in a bright, plant-filled room" loading="lazy">
     </div>
   </section>
+
+  <div class="section-seam"></div>
 
   <section class="section section-tight-top">
     <div class="section-inner">
