@@ -773,6 +773,20 @@
       border-color: #fffbf3;
     }
 
+    .video-ctrl-fullscreen {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1.5px solid rgba(255,251,243,0.4);
+      border-radius: 50%;
+      background: rgba(255,251,243,0.08);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: rgba(255,251,243,0.85);
+      transition: background 0.2s ease;
+    }
+    .video-ctrl-fullscreen:hover { background: rgba(255,251,243,0.18); }
+
     video::cue {
       background: rgba(8,15,11,0.75);
       color: #fffbf3;
@@ -2322,36 +2336,12 @@
     const modules = [
       { title: 'Introduction', summary: ['Who is this program for?','How can this program help me?','How do I use this program?'],
         noReflect: true,
-        written: `
-<p><strong>Who is this program for?</strong></p>
-
-<p>This program has been designed to support mothers after experiencing a preterm birth, who:</p>
-
-<ul>
-  <li>Are self critical</li>
-  <li>Struggle with feelings of guilt, shame, anger, sadness or anxiety,</li>
-  <li>Find it hard to be compassionate toward themselves,</li>
-  <li>Find it difficult to accept compassion from others,</li>
-  <li>Would like to parent with more calmness and compassion.</li>
-</ul>
-
-<p><strong>How can this program help me?</strong></p>
-
-<p><strong>How do I use this program?</strong></p>
-
-<p>There are 8 modules in this program, each touching on an important component of compassion. Each module includes an introductory video, written information, and exercises.</p>
-
-<p>As you complete each module, you will unlock the next. You can move through the modules at your own pace and revisit any module whenever you like.</p>
-
-<p>We recommend setting aside regular time to work through the program and to practice the exercises each week.</p>
-
-<p>If you have any questions or feedback about the program, please contact: <a href="mailto:teagan.collins@uq.edu.au">teagan.collins@uq.edu.au</a></p>
-`,
+        written: ``,
         page1Video: { src: 'Intro_1.mp4', poster: 'Intro_1-poster.jpg', captions: 'Intro_1.vtt' },
         page2Videos: [
-          { src: 'MirkaIntro_1_Labelled.mp4', poster: 'MirkaIntro_1_Labelled-poster.jpg', captions: 'MirkaIntro_1_Labelled.vtt' },
-          { src: 'IntroductionTeagan_1_2.mp4', poster: 'IntroductionTeagan_1_2-poster.jpg', captions: 'IntroductionTeagan_1_2.vtt' }
+          { src: 'MirkaIntro_1_Labelled.mp4', poster: 'MirkaIntro_1_Labelled-poster.jpg', captions: 'MirkaIntro_1_Labelled.vtt' }
         ],
+        page3Video: { src: 'IntroductionTeagan_1_2.mp4', poster: 'IntroductionTeagan_1_2-poster.jpg', captions: 'IntroductionTeagan_1_2.vtt' },
         audio: 'Guided audio — Introduction',
         audioImage: "Introduction.jpg",
         natureVideo: 'Audioimagery7.mp4',
@@ -2792,6 +2782,7 @@
         const num = i + 1;
         const isLast = num === TOTAL_MODULES;
         const hasReflect = !m.noReflect;
+        const hasPage3 = hasReflect || !!m.page3Video;
 
         // Each reflection prompt gets its own coloured card instead of
         // one shared collapsible block — colours rotate through our own
@@ -2839,6 +2830,9 @@
               ${video && video.captions ? `
               <button type="button" class="video-ctrl-btn video-ctrl-cc" onclick="toggleModuleCaptions(this)" aria-label="Turn on captions" aria-pressed="false">CC</button>
               ` : ''}
+              <button type="button" class="video-ctrl-btn video-ctrl-fullscreen" onclick="toggleModuleFullscreen(this)" aria-label="Enter fullscreen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+              </button>
             </div>
           </div>
         `;
@@ -3057,7 +3051,7 @@
               <div class="subpage-nav-dots" aria-label="Jump to any part of this module">
                 <button type="button" class="subpage-dot active" data-page="1" onclick="showSubpage(${num},1)" aria-label="Page 1" aria-current="true"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Page 1</span></button>
                 <button type="button" class="subpage-dot" data-page="2" onclick="showSubpage(${num},2)" aria-label="Page 2" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Page 2</span></button>
-                ${hasReflect ? `<button type="button" class="subpage-dot" data-page="3" onclick="showSubpage(${num},3)" aria-label="Reflection activity" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Reflect</span></button>` : ''}
+                ${hasPage3 ? `<button type="button" class="subpage-dot" data-page="3" onclick="showSubpage(${num},3)" aria-label="${hasReflect ? 'Reflection activity' : 'Page 3'}" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">${hasReflect ? 'Reflect' : 'Page 3'}</span></button>` : ''}
                 <button type="button" class="subpage-dot" data-page="4" onclick="showSubpage(${num},4)" aria-label="Check-in before practice" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Check-in</span></button>
                 <button type="button" class="subpage-dot" data-page="5" onclick="showSubpage(${num},5)" aria-label="Audio practice" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Practice</span></button>
                 <button type="button" class="subpage-dot" data-page="6" onclick="showSubpage(${num},6)" aria-label="Check-in after practice" aria-current="false"><span class="subpage-dot-mark"></span><span class="subpage-dot-label">Check-in</span></button>
@@ -3080,23 +3074,29 @@
 
               <div class="subpage" id="subpage-${num}-2">
                 ${renderModuleVideo(m.page2Videos ? m.page2Videos[0] : null)}
+                ${m.written ? `
                 <div class="content-block written-block">
                   <div class="written-content">${page2Written}</div>
                 </div>
-                ${m.page2Videos ? renderModuleVideo(m.page2Videos[1]) : ''}
+                ` : ''}
+                ${m.page2Videos && m.page2Videos.length > 1 ? renderModuleVideo(m.page2Videos[1]) : ''}
                 ${brainDiagramHTML}
                 ${circleBubblesHTML}
                 ${compassionTreeHTML}
                 <div class="subpage-nav-buttons">
                   <button class="btn-module-nav btn-prev" onclick="showSubpage(${num},1)">← Back</button>
-                  <button class="btn-module-nav btn-next" onclick="showSubpage(${num},${hasReflect ? 3 : 4})">Continue →</button>
+                  <button class="btn-module-nav btn-next" onclick="showSubpage(${num},${hasPage3 ? 3 : 4})">Continue →</button>
                 </div>
               </div>
 
-              ${hasReflect ? `
+              ${hasPage3 ? `
               <div class="subpage" id="subpage-${num}-3">
+                ${hasReflect ? `
                 <p class="subpage-label">Reflect</p>
                 ${exerciseBlock}
+                ` : `
+                ${renderModuleVideo(m.page3Video)}
+                `}
                 <div class="subpage-nav-buttons">
                   <button class="btn-module-nav btn-prev" onclick="showSubpage(${num},2)">← Back</button>
                   <button class="btn-module-nav btn-next" onclick="showSubpage(${num},4)">Continue →</button>
@@ -3108,7 +3108,7 @@
                 <p class="subpage-label">Check-in</p>
                 <div class="tc-section" data-module="${num}" data-phase="before"></div>
                 <div class="subpage-nav-buttons">
-                  <button class="btn-module-nav btn-prev" onclick="showSubpage(${num},${hasReflect ? 3 : 2})">← Back</button>
+                  <button class="btn-module-nav btn-prev" onclick="showSubpage(${num},${hasPage3 ? 3 : 2})">← Back</button>
                   <button class="btn-module-nav btn-next" onclick="showSubpage(${num},5)">Continue →</button>
                 </div>
               </div>
@@ -3157,7 +3157,9 @@
       volume: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>',
       mute: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>',
       play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>',
-      pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>'
+      pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>',
+      maximize: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path></svg>',
+      minimize: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M16 3v3a2 2 0 0 0 2 2h3"></path><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path></svg>'
     };
 
     /* ── NATURE SOUNDS ──────────────────────────── */
@@ -3573,8 +3575,14 @@
       const video = btn.closest('.video-placeholder').querySelector('video');
       if (!video) return;
       if (video.paused) {
-        video.play().catch(() => {});
-        requestVideoFullscreen(video);
+        // Some mobile browsers throw synchronously from play()/load() instead
+        // of rejecting a promise — a try/catch here is the only way to make
+        // sure tapping play doesn't silently do nothing when that happens.
+        try {
+          if (video.readyState === 0) video.load(); // preload="none" needs an explicit load on first play for some mobile browsers
+          const playResult = video.play();
+          if (playResult && typeof playResult.then === 'function') playResult.catch(() => {});
+        } catch (err) {}
         btn.innerHTML = ICONS.pause;
         btn.setAttribute('aria-label', 'Pause video');
       } else {
@@ -3582,6 +3590,36 @@
         btn.innerHTML = ICONS.play;
         btn.setAttribute('aria-label', 'Play video');
       }
+    }
+
+    function isModuleVideoFullscreen(video) {
+      return !!(video.webkitDisplayingFullscreen || document.fullscreenElement === video || document.webkitFullscreenElement === video);
+    }
+
+    function toggleModuleFullscreen(btn) {
+      const video = btn.closest('.video-placeholder').querySelector('video');
+      if (!video) return;
+      if (isModuleVideoFullscreen(video)) {
+        if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) {
+          video.webkitExitFullscreen();
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } else {
+        requestVideoFullscreen(video);
+      }
+      syncModuleFullscreenButton(video);
+    }
+
+    function syncModuleFullscreenButton(video) {
+      const overlay = video.closest('.video-placeholder');
+      const btn = overlay && overlay.querySelector('.video-ctrl-fullscreen');
+      if (!btn) return;
+      const isFs = isModuleVideoFullscreen(video);
+      btn.innerHTML = isFs ? ICONS.minimize : ICONS.maximize;
+      btn.setAttribute('aria-label', isFs ? 'Exit fullscreen' : 'Enter fullscreen');
     }
 
     function toggleModuleCaptions(btn) {
@@ -3612,10 +3650,11 @@
 
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(evt => {
       document.addEventListener(evt, () => {
-        if (document.fullscreenElement || document.webkitFullscreenElement) return;
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
         document.querySelectorAll('.video-placeholder video').forEach(video => {
-          video.controls = false;
+          if (video !== fsEl) video.controls = false;
           syncModuleVideoButton(video);
+          syncModuleFullscreenButton(video);
         });
       });
     });
@@ -3625,6 +3664,14 @@
       if (video && video.closest && video.closest('.video-placeholder')) {
         video.controls = false;
         syncModuleVideoButton(video);
+        syncModuleFullscreenButton(video);
+      }
+    }, true);
+
+    document.addEventListener('webkitbeginfullscreen', (e) => {
+      const video = e.target;
+      if (video && video.closest && video.closest('.video-placeholder')) {
+        syncModuleFullscreenButton(video);
       }
     }, true);
 
