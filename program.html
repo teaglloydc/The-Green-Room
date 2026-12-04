@@ -2816,11 +2816,7 @@
         // video yet.
         const renderModuleVideo = (video) => `
           <div class="video-placeholder">
-            <video src="${video ? video.src : 'green-room-intro-sunlight.mp4'}" poster="${video ? video.poster : 'green-room-intro-sunlight-poster.jpg'}" ${video ? '' : 'muted loop'} playsinline preload="none">
-              ${/* TEMP DIAGNOSTIC: track disabled to test whether it's causing
-                   the iPhone MediaError 4 — restore the real condition once
-                   confirmed either way. */ false && video && video.captions ? `<track kind="subtitles" src="${video.captions}" srclang="en" label="English">` : ''}
-            </video>
+            <video src="${video ? video.src : 'green-room-intro-sunlight.mp4'}" poster="${video ? video.poster : 'green-room-intro-sunlight-poster.jpg'}" ${video ? '' : 'muted loop'} playsinline preload="none"></video>
             <div class="video-controls-overlay">
               <button type="button" class="video-ctrl-btn video-ctrl-skip" onclick="skipModuleVideo(this,-10)" aria-label="Rewind 10 seconds">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6l-9 6 9 6z"></path></svg>
@@ -2832,7 +2828,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM4 6l9 6-9 6z"></path></svg>
               </button>
               ${video && video.captions ? `
-              <button type="button" class="video-ctrl-btn video-ctrl-cc" onclick="toggleModuleCaptions(this)" aria-label="Turn on captions" aria-pressed="false">CC</button>
+              <button type="button" class="video-ctrl-btn video-ctrl-cc" data-captions="${video.captions}" onclick="toggleModuleCaptions(this)" aria-label="Turn on captions" aria-pressed="false">CC</button>
               ` : ''}
               <button type="button" class="video-ctrl-btn video-ctrl-fullscreen" onclick="toggleModuleFullscreen(this)" aria-label="Enter fullscreen">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
@@ -3675,12 +3671,26 @@
       btn.setAttribute('aria-label', isFs ? 'Exit fullscreen' : 'Enter fullscreen');
     }
 
+    // The <track> element is created here on first tap rather than being
+    // present in the video's initial markup — having a <track> in place
+    // while a module video loads was confirmed to make iPhone Safari throw
+    // MediaError 4 (SRC_NOT_SUPPORTED) on the whole video, so captions are
+    // attached lazily, well after the video is already playing.
     function toggleModuleCaptions(btn) {
       const video = btn.closest('.video-placeholder').querySelector('video');
-      const track = video && video.textTracks && video.textTracks[0];
-      if (!track) return;
-      const on = track.mode !== 'showing';
-      track.mode = on ? 'showing' : 'hidden';
+      if (!video) return;
+      if (!video.querySelector('track')) {
+        const track = document.createElement('track');
+        track.kind = 'subtitles';
+        track.srclang = 'en';
+        track.label = 'English';
+        track.src = btn.dataset.captions;
+        video.appendChild(track);
+      }
+      const tt = video.textTracks[0];
+      if (!tt) return;
+      const on = tt.mode !== 'showing';
+      tt.mode = on ? 'showing' : 'hidden';
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-pressed', on);
       btn.setAttribute('aria-label', on ? 'Turn off captions' : 'Turn on captions');
