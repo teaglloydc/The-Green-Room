@@ -439,6 +439,8 @@
 
     /* ── SECTIONS ───────────────────────────────── */
     .section { padding: clamp(76px, 10vw, 150px) clamp(20px, 5vw, 64px); }
+    .section-tight-top { padding-top: clamp(20px, 3vw, 40px); }
+    .section-tight-bottom { padding-bottom: clamp(20px, 3vw, 40px); }
     .section-inner { width: min(1180px, 100%); margin: 0 auto; }
     .section:has(.modules-grid) { padding-bottom: clamp(32px, 4vw, 56px); }
     .section:has(.closing-grid) { padding-top: clamp(32px, 4vw, 56px); }
@@ -901,7 +903,7 @@
     </div>
   </header>
 
-  <section class="section">
+  <section class="section section-tight-bottom">
     <div class="section-inner intro-grid">
       <div>
         <h2>What is The Green Room?</h2>
@@ -913,11 +915,10 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-tight-top">
     <div class="section-inner">
       <div class="modules-header">
         <div>
-          <p class="section-label">The Program</p>
           <h2>Navigating The Room.</h2>
           <p class="lead">Work through each module at your own pace. As you complete each module, you will unlock the next.</p>
         </div>
