@@ -705,27 +705,58 @@
        2/5/10 min durations, and the Teagan/Grace voice choice each guided
        audio comes in) just enough to list them here — update this
        alongside program.html's `modules` array if a module's audio
-       changes. Every "files" entry is still '' until real audio is
-       uploaded; the Download button below just goes inert until then. */
+       changes. A "files" entry still '' (currently every Grace slot)
+       means the Download button for that voice/length stays inert. */
     const LIB_DURATIONS = ['2 min', '5 min', '10 min'];
     const LIB_VOICES = ['teagan', 'grace'];
     const LIB_VOICE_LABELS = { teagan: 'Teagan', grace: 'Grace' };
-    function libTrack(label) {
-      return { label, durations: LIB_DURATIONS.map(len => ({ len, files: { teagan: '', grace: '' } })) };
+    function libTrack(label, files2, files5, files10) {
+      const perLen = [files2, files5, files10];
+      return { label, durations: LIB_DURATIONS.map((len, i) => ({ len, files: perLen[i] || { teagan: '', grace: '' } })) };
     }
     const MODULE_AUDIO = [
-      { num: 1, title: 'Introduction', tracks: [libTrack('Introduction')] },
-      { num: 2, title: 'Motherhood and the brain', tracks: [libTrack('Motherhood and the brain')] },
-      { num: 3, title: 'Compassion and our tricky brains', tracks: [libTrack('Compassion and our tricky brains')] },
-      { num: 4, title: 'Our three circles', tracks: [libTrack('Our three circles')] },
-      { num: 5, title: 'Working with your inner critic', tracks: [libTrack('Working with your inner critic')] },
-      { num: 6, title: 'Building your compassionate self', tracks: [libTrack('Building your compassionate self')] },
+      { num: 1, title: 'Introduction', tracks: [libTrack('Soothing Rythm Breathing',
+          { teagan: '2MinSRB.m4a', grace: '' },
+          { teagan: '5MinSRB.m4a', grace: '' },
+          { teagan: '10MinSRB.m4a', grace: '' })] },
+      { num: 2, title: 'Motherhood and the brain', tracks: [libTrack('Posture',
+          { teagan: '2MinPosture.m4a', grace: '' },
+          { teagan: '5MinPosture.m4a', grace: '' },
+          { teagan: '10MinPosture.m4a', grace: '' })] },
+      { num: 3, title: 'Compassion and our tricky brains', tracks: [libTrack('Mindfulness',
+          { teagan: '2MinMindfulness.m4a', grace: '' },
+          { teagan: '5MinMindfulness.m4a', grace: '' },
+          { teagan: '10MinMindfulness.m4a', grace: '' })] },
+      { num: 4, title: 'Our three circles', tracks: [libTrack('Safe Place',
+          { teagan: '2MinSafePlace.m4a', grace: '' },
+          { teagan: '5MinSafePlace.m4a', grace: '' },
+          { teagan: '10MinSafePlace.m4a', grace: '' })] },
+      { num: 5, title: 'Working with your inner critic', tracks: [libTrack('Compassionate Image / Compassionate Other',
+          { teagan: '2MinIdealCompassionateOther.m4a', grace: '' },
+          { teagan: '5MinIdealCompassionateOther.m4a', grace: '' },
+          { teagan: '10MinCompassionateOther.m4a', grace: '' })] },
+      { num: 6, title: 'Building your compassionate self', tracks: [libTrack('Compassionate Self',
+          { teagan: '2MinCompassionateSelf.m4a', grace: '' },
+          { teagan: '5MinCompassionateSelf.m4a', grace: '' },
+          { teagan: '10MinCompassionateSelf.m4a', grace: '' })] },
       { num: 7, title: 'Working with complex emotions', tracks: [
-          libTrack('Anger'),
-          libTrack('Sadness'),
-          libTrack('Anxiety')
+          libTrack('Anger',
+            { teagan: '2MinAnger.m4a', grace: '' },
+            { teagan: '5MinAnger.m4a', grace: '' },
+            { teagan: '10MinAnger.m4a', grace: '' }),
+          libTrack('Sadness',
+            { teagan: '2MinSadness.m4a', grace: '' },
+            { teagan: '5MinSadness.m4a', grace: '' },
+            { teagan: '10MinSadness.m4a', grace: '' }),
+          libTrack('Anxiety',
+            { teagan: '2MinAnxiety.m4a', grace: '' },
+            { teagan: '5MinAnxiety.m4a', grace: '' },
+            { teagan: '10MinAnxiety.m4a', grace: '' })
         ] },
-      { num: 8, title: 'Reflection and Next Steps', tracks: [libTrack('Next steps')] }
+      { num: 8, title: 'Reflection and Next Steps', tracks: [libTrack('Gratitude',
+          { teagan: '2MinGratitude.m4a', grace: '' },
+          { teagan: '5MinGratitude.m4a', grace: '' },
+          { teagan: '10MinGratitude.m4a', grace: '' })] }
     ];
 
     const ICON_PLAY = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
