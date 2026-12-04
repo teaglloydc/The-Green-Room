@@ -3585,7 +3585,12 @@
         // failed attempt leaves the button showing "play" instead of lying
         // about what's happening on screen.
         try {
-          if (video.readyState === 0) video.load(); // preload="none" needs an explicit load on first play for some mobile browsers
+          // NOTE: deliberately not calling video.load() here first, even
+          // though preload="none" means readyState is 0 at this point.
+          // On iOS Safari an explicit load() immediately before play() can
+          // break the "this came directly from a user tap" association
+          // play() needs, causing it to silently fail — play() itself
+          // already triggers the resource selection algorithm when needed.
           const playResult = video.play();
           if (playResult && typeof playResult.then === 'function') {
             playResult.then(() => {
