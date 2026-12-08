@@ -38,6 +38,14 @@
       --glass-highlight: inset 0 1px 0 rgba(255,255,255,0.4);
       --glass-shadow: 0 8px 32px rgba(0,0,0,0.12);
       --glass-blur: blur(20px) saturate(160%);
+
+      /* Same frosted-glass materiality, dark-tinted — for buttons that sit
+         on light page backgrounds rather than the dark hero video, so the
+         cream icon/text stays legible either way. */
+      --glass-dark-bg: linear-gradient(135deg, rgba(20,36,27,0.68), rgba(20,36,27,0.58) 45%, rgba(20,36,27,0.5));
+      --glass-dark-border: rgba(255,255,255,0.16);
+      --glass-dark-highlight: inset 0 1px 0 rgba(255,255,255,0.12);
+      --glass-green-bg: linear-gradient(135deg, rgba(82,122,99,0.62), rgba(65,107,85,0.56) 45%, rgba(35,67,52,0.62));
       --radius-pill: 999px;
       --motion-ease: 250ms ease;
     }
@@ -440,7 +448,18 @@
     }
     .btn-primary:active,
     .btn-secondary:active { transform: scale(0.97); }
-    .btn-green { background: var(--green-700); color: #fffbf3; }
+    .btn-green {
+      background: var(--glass-green-bg);
+      color: #fffbf3;
+      border: 1px solid var(--glass-dark-border);
+      box-shadow: var(--glass-dark-highlight), var(--glass-shadow);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      transition: transform var(--motion-ease), background var(--motion-ease), box-shadow var(--motion-ease);
+    }
+    .btn-green:hover {
+      background: linear-gradient(135deg, rgba(82,122,99,0.72), rgba(65,107,85,0.66) 45%, rgba(35,67,52,0.72));
+    }
 
     /* ── LIQUID GLASS — hamburger button only ── */
     .hamburger {
@@ -463,7 +482,7 @@
 
     .section-inner { width: min(1180px, 100%); margin: 0 auto; }
     .section:has(.modules-grid) { padding-bottom: clamp(32px, 4vw, 56px); }
-    .section:has(.closing-grid) { padding-top: clamp(32px, 4vw, 56px); }
+    .section:has(.closing-grid) { padding-top: clamp(24px, 3vw, 40px); padding-bottom: clamp(24px, 3vw, 40px); }
 
     .section-label {
       color: var(--wood-dark);
@@ -699,9 +718,10 @@
     }
 
     .closing-heading {
-      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
       margin: 0 auto;
-      max-width: 700px;
+      max-width: none;
+      white-space: nowrap;
     }
 
     /* ── FLOATING CONTROLS — moved to mid-left so it never blocks footer ── */
@@ -717,19 +737,23 @@
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      border: none;
-      background: var(--green-700);
+      border: 1px solid var(--glass-dark-border);
+      background: var(--glass-dark-bg);
       color: #fffbf3;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 18px;
-      box-shadow: 0 4px 16px rgba(16,36,27,0.24);
+      box-shadow: var(--glass-dark-highlight), var(--glass-shadow);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       transition: transform 0.2s, background 0.2s;
     }
     .float-btn:hover { transform: scale(1.1); }
-    .float-btn.active { background: #fffbf3; color: var(--green-900); }
+    .float-btn.active {
+      background: linear-gradient(135deg, rgba(20,36,27,0.78), rgba(20,36,27,0.68) 45%, rgba(20,36,27,0.6));
+    }
 
     /* Sits on the hero video itself (bottom-right, mirroring the hero
        content's bottom-left position) rather than with the other floating
@@ -755,12 +779,14 @@
       display: none;
       width: 46px;
       height: 46px;
-      border: 0;
+      border: 1px solid var(--glass-dark-border);
       border-radius: 50%;
-      background: var(--green-700);
+      background: var(--glass-dark-bg);
       color: #fffbf3;
       cursor: pointer;
-      box-shadow: var(--shadow);
+      box-shadow: var(--glass-dark-highlight), var(--glass-shadow);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       font-size: 20px;
       font-weight: 900;
       align-items: center;
@@ -860,6 +886,8 @@
 
       .floating-controls { left: 12px; right: auto; }
       .back-to-top { right: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+
+      .closing-heading { white-space: normal; }
     }
   </style>
 </head>

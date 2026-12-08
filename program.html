@@ -2467,81 +2467,6 @@
         page2Videos: [
           { src: 'ThreeCircles_4_1.mp4', poster: 'ThreeCircles_4_1-poster.jpg', captions: 'ThreeCircles_4_1.vtt' }
         ],
-        /*
-         * CHANGE: circleDefs now has two fields per system:
-         *   content  — the definition shown inside the collapsible bubble
-         *   preterm  — the explanatory text shown below the bubble
-         * Edit both fields freely.
-         */
-        circleDefs: [
-          {
-            system: 'threat',
-            label: 'The Red Circle — Threat and Protection',
-            content: '<p>The red circle helps keep us safe by detecting danger and responding quickly to threats.</p>',
-            preterm: `
-<p>After preterm birth, the threat system is often highly activated and can feel like:</p>
-
-<ul>
-  <li>Being on constant alert to anything that might signal danger for the baby (for example breathing, colour, monitors, small behavioural changes)</li>
-  <li>Worry that is hard to switch off, even when things seem okay</li>
-  <li>The mind replaying events or imagining “what if” scenarios about the past, present, or future</li>
-  <li>Strong emotional responses such as anxiety, fear, or panic that come on quickly and repeatedly</li>
-  <li>Feeling unsafe in your own thoughts, body, or environment, as though something could change at any moment</li>
-  <li>Heightened sensitivity to uncertainty, alarms, medical updates, or changes in routine</li>
-  <li>Feeling mentally “stuck on watch mode,” even when exhausted</li>
-</ul>
-`,
-          },
-          {
-            system: 'drive',
-            label: 'The Blue Circle — Doing, Achieving and Reward',
-            content: '<p>The blue circle motivates us to take action, solve problems, achieve goals and move toward things that feel important or rewarding.</p>',
-            preterm: `
-<p>The drive system often becomes strongly activated as a way of trying to regain control and manage uncertainty. This can feel like:</p>
-
-<ul>
-  <li>Needing to do something to reduce anxiety or prevent problems</li>
-  <li>Constant planning, problem solving, information seeking, or Googling</li>
-  <li>Pushing through exhaustion in order to stay on top of everything</li>
-  <li>Feeling responsible for coordinating care, information, and decisions</li>
-  <li>A sense that rest is only possible once everything is “handled” (which rarely happens)</li>
-  <li>Feeling pulled into action even when there is nothing more that can be done</li>
-  <li>Managing multiple roles at once (parenting, hospital, home, other children, work) without pause</li>
-  <li>A sense of urgency or pressure that keeps the body and mind “switched on”</li>
-</ul>
-`,
-          },
-          {
-            system: 'soothing',
-            label: 'The Green Circle — The Soothing System',
-            content: '<p>The green circle is linked to feelings of calm, safety and connection. It helps us feel settled in our bodies and allows us to bond with and enjoy our baby.</p>',
-            preterm: `
-<p>After preterm birth, the soothing system can feel harder to access, even when support is available. This may look like:</p>
-
-<ul>
-  <li>Difficulty feeling calm, settled, or “at ease,” even in safe moments</li>
-  <li>Rest not fully registering as rest (feeling tired but unable to switch off)</li>
-  <li>Comfort or reassurance not lasting long, with worry returning quickly</li>
-  <li>Feeling emotionally “disconnected” from calm moments or support</li>
-  <li>Grief and loss sitting alongside caregiving, making it hard to feel grounded</li>
-  <li>Reduced sense of being cared for or held by others, even when support is present</li>
-  <li>Feeling like there is no space to slow down or emotionally process what has happened</li>
-  <li>Moments of relief being brief, followed by a return to alertness or doing</li>
-</ul>
-
-<p>The goal is not to stay in the green circle all the time. Instead, it is about noticing when your red or blue circles have been working hard and gently creating opportunities to return to your green circle.</p>
-`,
-          }
-        ],
-        written: `
-<p><strong>What are the three circles?</strong></p>
-
-<p>Our minds and bodies are organised into three interconnected systems that help us respond to life: threat, drive, and soothing. Select a tab below to read about each system.</p>
-
-<p><strong>How does preterm birth disrupt my three circles?</strong></p>
-
-<p>After a preterm birth, these systems can become highly activated in different ways. Select a tab below to read about each system and how it can show up after a preterm birth.</p>
-`,
         audio: 'Guided audio — Our three circles',
         audioImage: "SoothingRythm.jpg",
         natureVideo: 'Audioimagery5.mp4',
@@ -2581,13 +2506,7 @@
         page2Videos: [
           { src: 'CompassionateSelf_6_lowered.mp4', poster: 'CompassionateSelf_6_lowered-poster.jpg', captions: 'CompassionateSelf_6_lowered.vtt' }
         ],
-        written: `
-<p><strong>Understanding our caring motivation</strong></p>
-
-<p><strong>Imagining your compassionate self</strong></p>
-
-<p><strong>Developing your compassionate qualities</strong></p>
-`,
+        written: '',
         audio: 'Guided audio — Building your compassionate self',
         audioImage: "CompassionateSelf.jpg",
         natureVideo: 'Audioimagery10.mp4',
@@ -2661,7 +2580,9 @@
           { label: '5 min', title: 'Gratitude — 5 min practice', files: { teagan: '5MinGratitude.m4a', grace: '' } },
           { label: '10 min', title: 'Gratitude — 10 min practice', files: { teagan: '10MinGratitude.m4a', grace: '' } }
         ],
-        reflectionPrompts: ['Exercise content will be added here.'] }
+        reflectionPrompts: [
+          'What has changed for you since you began this program, and how will you bring that into your daily routine, even on harder days?'
+        ] }
     ];
 
     const TOTAL_MODULES = modules.length;
