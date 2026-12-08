@@ -210,9 +210,12 @@
     }
 
     .mobile-menu-close {
-      align-self: flex-end;
-      width: 32px;
-      height: 32px;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.2);
       background: rgba(255,255,255,0.1);
@@ -221,8 +224,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      margin-bottom: 10px;
-      flex-shrink: 0;
     }
     .mobile-menu-close:hover { background: rgba(255,255,255,0.2); }
     .mobile-menu.open {
@@ -386,8 +387,9 @@
 
     /* CHANGE 4: text-shadow added to hero p */
     .hero p {
-      max-width: 580px;
+      max-width: 640px;
       margin-top: 24px;
+      margin-left: 8px;
       color: rgba(255,250,240,0.86);
       font-size: clamp(0.95rem, 1.4vw, 1.14rem);
       line-height: 1.85;
@@ -456,26 +458,12 @@
 
     /* ── SECTIONS ───────────────────────────────── */
     .section { padding: clamp(76px, 10vw, 150px) clamp(20px, 5vw, 64px); }
-    .section-tight-top { padding-top: clamp(20px, 3vw, 40px); }
+    .section-tight-top { padding-top: clamp(48px, 7vw, 96px); }
     .section-tight-bottom { padding-bottom: clamp(20px, 3vw, 40px); }
 
-    .section-seam {
-      height: 1px;
-      max-width: 1180px;
-      margin: 0 auto;
-      background: linear-gradient(to right, transparent, var(--green-600) 50%, transparent);
-      opacity: 0.45;
-    }
     .section-inner { width: min(1180px, 100%); margin: 0 auto; }
     .section:has(.modules-grid) { padding-bottom: clamp(32px, 4vw, 56px); }
     .section:has(.closing-grid) { padding-top: clamp(32px, 4vw, 56px); }
-
-    .intro-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
-      gap: clamp(32px, 6vw, 80px);
-      align-items: center;
-    }
 
     .section-label {
       color: var(--wood-dark);
@@ -496,6 +484,10 @@
       text-wrap: balance;
     }
 
+    .modules-header h2 {
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+    }
+
     .lead {
       margin-top: 18px;
       color: var(--muted);
@@ -504,18 +496,6 @@
     }
 
     .lead + .lead { margin-top: 20px; }
-
-    .image-panel {
-      aspect-ratio: 4 / 3;
-      max-width: 480px;
-      width: 100%;
-      display: block;
-      margin-left: auto;
-      border-radius: var(--radius);
-      object-fit: cover;
-      background: rgba(16,36,27,0.08);
-      filter: brightness(1.18) saturate(1.12) contrast(1.02);
-    }
 
     /* ── STEPS ───────────────────────────────────── */
     .steps { background: var(--green-900); color: #fffbf3; }
@@ -715,20 +695,14 @@
 
     /* ── CLOSING ─────────────────────────────────── */
     .closing-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.6fr);
-      gap: clamp(24px, 5vw, 70px);
-      align-items: center;
+      text-align: center;
     }
 
-    .quiet-card {
-      padding: 32px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
+    .closing-heading {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      margin: 0 auto;
+      max-width: 700px;
     }
-
-    .quiet-card p { color: var(--muted); line-height: 1.85; margin-bottom: 20px; font-size: 0.97rem; }
 
     /* ── FLOATING CONTROLS — moved to mid-left so it never blocks footer ── */
     .floating-controls {
@@ -876,11 +850,8 @@
       .hero { min-height: 100vh; min-height: 100lvh; align-items: center; padding-top: clamp(90px, 11vw, 110px); }
       .hero h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); }
 
-      .intro-grid,
-      .steps-header,
-      .closing-grid { grid-template-columns: 1fr; }
+      .steps-header { grid-template-columns: 1fr; }
 
-      .image-panel { max-width: none; margin-left: 0; }
       .steps-grid { grid-template-columns: 1fr; }
 
       .modules-header { flex-direction: column; align-items: flex-start; }
@@ -924,26 +895,13 @@
     <button class="float-btn hero-video-btn" id="heroVideoBtn" onclick="toggleHeroVideo()" aria-label="Pause background video" title="Pause background video" aria-pressed="false"></button>
     <div class="hero-inner">
       <h1>Welcome in.</h1>
+      <p>Brief, tailored support for mothers after preterm birth.</p>
       <div class="hero-actions">
         <a href="program.html" class="btn btn-primary">Begin the Program</a>
         <a href="about.html" class="btn btn-secondary">Learn More</a>
       </div>
     </div>
   </header>
-
-  <section class="section section-tight-bottom">
-    <div class="section-inner intro-grid">
-      <div>
-        <h2>What is The Green Room?</h2>
-        <p class="lead">The Green Room is program grounded in Compassion Focused Therapy to support mothers who have experienced a preterm birth.</p>
-        <p class="lead">The program includes 8 self guided modules, each with a video, written information, exercises and an emotional check-in. Each module builds on the last.</p>
-        <p class="lead">Life with a preemie baby is busy. That's why our program is designed to fit around your schedule. You can work through it at your own pace and return whenever you need to. The aim is not perfection, but steady engagement.</p>
-      </div>
-      <img class="image-panel" src="Indexpage.png" alt="A woman working on a laptop in a bright, plant-filled room" loading="lazy">
-    </div>
-  </section>
-
-  <div class="section-seam"></div>
 
   <section class="section section-tight-top">
     <div class="section-inner">
@@ -1033,14 +991,7 @@
 
   <section class="section">
     <div class="section-inner closing-grid">
-      <div>
-        <p class="section-label"></p>
-        <h2>Come back whenever you need The Room.</h2>
-      </div>
-      <div class="quiet-card">
-        <p>The Green Room is built for repeat visits. Progress is saved on your device.</p>
-        <a href="program.html" class="btn btn-green">Enter The Green Room</a>
-      </div>
+      <h2 class="closing-heading">Come back whenever you need The Room.</h2>
     </div>
   </section>
   </main>
