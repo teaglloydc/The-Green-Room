@@ -47,6 +47,14 @@
       --glass-highlight: inset 0 1px 0 rgba(255,255,255,0.4);
       --glass-shadow: 0 8px 32px rgba(0,0,0,0.12);
       --glass-blur: blur(20px) saturate(160%);
+
+      /* Same frosted-glass materiality, dark-tinted — for buttons that sit
+         on the light page background rather than the dark sidebar, so the
+         cream text stays legible either way. */
+      --glass-dark-bg: linear-gradient(135deg, rgba(20,36,27,0.68), rgba(20,36,27,0.58) 45%, rgba(20,36,27,0.5));
+      --glass-dark-border: rgba(255,255,255,0.16);
+      --glass-dark-highlight: inset 0 1px 0 rgba(255,255,255,0.12);
+      --glass-green-bg: linear-gradient(135deg, rgba(82,122,99,0.85), rgba(65,107,85,0.8) 45%, rgba(35,67,52,0.85));
       --motion-ease: 250ms ease;
     }
 
@@ -1631,8 +1639,21 @@
     }
 
     .tc-submit-btn,
-    .btn-next,
     .btn-post-measures { background: var(--green-700); color: #fffbf3; }
+
+    .btn-next,
+    .btn-prev {
+      background: var(--glass-green-bg);
+      color: #fffbf3;
+      border: 1px solid var(--glass-dark-border);
+      box-shadow: var(--glass-dark-highlight), var(--glass-shadow);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+    }
+    .btn-next:hover,
+    .btn-prev:hover {
+      background: linear-gradient(135deg, rgba(82,122,99,0.95), rgba(65,107,85,0.9) 45%, rgba(35,67,52,0.95));
+    }
 
     .btn-module-nav:hover,
     .tc-submit-btn:not(:disabled):hover,
@@ -1645,7 +1666,7 @@
       transform: none;
     }
 
-    .btn-prev, .btn-complete {
+    .btn-complete {
       background: var(--surface-soft);
       color: var(--text);
     }
@@ -2414,20 +2435,20 @@
       intro: 'Each of the changes above is linked to a part of the brain. Tap a numbered pin below to see what’s going on there.',
       regions: [
         { id: 'prefrontal', number: 1, shortLabel: 'Social brain', xPercent: 20, yPercent: 18,
-          title: 'Prefrontal cortex — paying closer attention to others',
-          description: 'This network helps us sense what others are thinking and feeling. Research shows it changes during pregnancy and early motherhood, which is thought to help mothers tune into their baby’s cues — and often makes them more aware of the people around them too.' },
+          title: 'Prefrontal cortex: paying closer attention to others',
+          description: 'This network helps us sense what others are thinking and feeling. Research shows it changes during pregnancy and early motherhood, which is thought to help mothers tune into their baby’s cues, and often makes them more aware of the people around them too.' },
         { id: 'amygdala', number: 2, shortLabel: 'Amygdala', xPercent: 30, yPercent: 62,
-          title: 'Amygdala — feeling tuned into danger',
-          description: 'The amygdala is part of the brain’s alarm system — it notices threat and triggers a fast, protective response. After birth it can become more active, which is part of why even small things, like your baby’s cry or an unfamiliar sound at night, can suddenly feel urgent. This isn’t something wrong with you — it’s your brain doing exactly what it evolved to do: help you keep your baby safe.' },
+          title: 'Amygdala: feeling tuned into danger',
+          description: 'The amygdala is part of the brain’s alarm system: it notices threat and triggers a fast, protective response. After birth it can become more active, which is part of why even small things, like your baby’s cry or an unfamiliar sound at night, can suddenly feel urgent. This isn’t something wrong with you. It’s your brain doing exactly what it evolved to do: help you keep your baby safe.' },
         { id: 'reward', number: 3, shortLabel: 'Reward', xPercent: 22, yPercent: 39,
-          title: 'Reward system — putting baby first',
-          description: 'This is part of the brain’s reward pathway. After birth it becomes especially responsive to your baby — their face, their smell, even the sound of their cry. It’s part of why caring for your baby can feel so compelling even when you’re exhausted, though it can also make it harder to notice or prioritise your own needs.' },
+          title: 'Reward system: putting baby first',
+          description: 'This is part of the brain’s reward pathway. After birth it becomes especially responsive to your baby: their face, their smell, even the sound of their cry. It’s part of why caring for your baby can feel so compelling even when you’re exhausted, though it can also make it harder to notice or prioritise your own needs.' },
         { id: 'hypothalamus', number: 4, shortLabel: 'Hypothalamus', xPercent: 44, yPercent: 56,
-          title: 'Hypothalamus — needing a "village"',
-          description: 'The hypothalamus helps release hormones like oxytocin, which support bonding and feelings of closeness. It’s also thought to be part of why we’re wired to seek support from others after birth — humans evolved to raise children within a community, not alone.' },
+          title: 'Hypothalamus: needing a "village"',
+          description: 'The hypothalamus helps release hormones like oxytocin, which support bonding and feelings of closeness. It’s also thought to be part of why we’re wired to seek support from others after birth, as humans evolved to raise children within a community, not alone.' },
         { id: 'hippocampus', number: 5, shortLabel: 'Hippocampus', xPercent: 32, yPercent: 48,
-          title: 'Hippocampus — holding onto this chapter',
-          description: 'The hippocampus helps file new experiences away as memories, especially ones tied to a particular time and place. It’s part of why the sounds, smells and small details of these early days can feel so vivid, or why a reminder can suddenly bring a moment rushing back. If parts of this period feel unusually sharp, or oddly fragmented, that’s this system working hard to make sense of an intense stretch of time — not a sign that something is wrong.' }
+          title: 'Hippocampus: holding onto this chapter',
+          description: 'The hippocampus helps file new experiences away as memories, especially ones tied to a particular time and place. It’s part of why the sounds, smells and small details of these early days can feel so vivid, or why a reminder can suddenly bring a moment rushing back. If parts of this period feel unusually sharp, or oddly fragmented, that’s this system working hard to make sense of an intense stretch of time, not a sign that something is wrong.' }
       ]
     },
 },
@@ -2569,9 +2590,7 @@
         page2Videos: [
           { src: 'NextSteps_8_1.mp4', poster: 'NextSteps_8_1-poster.jpg', captions: 'NextSteps_8_1.vtt' }
         ],
-        written: `
-<p>Your written content for module 8 will go here.</p>
-`,
+        written: '',
         audio: 'Guided audio — Next steps',
         audioImage: '',
         natureVideo: 'Audioimagery7.mp4',
